@@ -457,6 +457,57 @@
                 margin-left: 0;
             }
         }
+
+
+        /* FIX DROPDOWN DARK THEME */
+select,
+.form-control-custom,
+.form-select {
+    background: var(--bg-input) !important;
+    color: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    font-size: 0.88rem !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    padding-right: 40px !important;
+}
+
+select:focus,
+.form-control-custom:focus,
+.form-select:focus {
+    outline: none !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Style untuk option di dalam select */
+select option {
+    background: var(--bg-card) !important;
+    color: white !important;
+    padding: 10px !important;
+    font-size: 0.88rem !important;
+}
+
+select option:hover,
+select option:checked {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* Fix untuk browser yang tidak support styling option */
+@supports not (background: var(--bg-card)) {
+    select option {
+        background: #0d0d14 !important;
+        color: #e2e8f0 !important;
+    }
+}
     </style>
 </head>
 <body>

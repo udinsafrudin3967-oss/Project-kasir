@@ -9,12 +9,36 @@ use Illuminate\Support\Str;
 
 class ProdukController extends Controller
 {
-    public function index()
-    {
-        $produks = Produk::with('kategori')->latest()->get();
-        return view('produk.index', compact('produks'));
+    public function index(Request $request)
+{
+    $query = Produk::with('kategori');
+
+    // Filter pencarian
+    if ($request->filled('search')) {
+        $query->where('nama', 'like', '%' . $request->search . '%');
     }
 
+    // Filter kategori
+    if ($request->filled('kategori')) {
+        $query->where('kategori_id', $request->kategori);
+    }
+
+    // Filter stok
+    if ($request->filled('stok')) {
+        if ($request->stok === 'tersedia') {
+            $query->where('stok', '>', 5);
+        } elseif ($request->stok === 'menipis') {
+            $query->where('stok', '<=', 5)->where('stok', '>', 0);
+        } elseif ($request->stok === 'habis') {
+            $query->where('stok', '=', 0);
+        }
+    }
+
+    $produks = $query->orderBy('created_at', 'desc')->get();
+    $kategoris = Kategori::all();
+
+    return view('produk.index', compact('produks', 'kategoris'));
+}
    public function create()
 {
     // Ambil semua data dari tabel kategori
